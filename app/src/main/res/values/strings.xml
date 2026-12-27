@@ -51,4 +51,20 @@
     <string name="tables_need2">الكمية المطلوبة من الصنف ٢</string>
     <string name="tables_calc">احسب</string>
     <string name="tables_note">الحساب تقديري، ويُضبط بعد ربط الجداول.</string>
+    <string name="tables_add_title">إضافة صنف</string>
+    <string name="tables_add_title_2">إضافة صنف — الصنف الثاني</string>
+    <string name="tables_add_btn">إضافة الصنف</string>
+    <string name="tables_pick">اختر صنفًا</string>
+    <string name="tables_pick_title">اختر الصنف</string>
+    <string name="tables_no_items">أضف صنفًا أولًا من الكارت اللي فوق</string>
+    <string name="tables_meta">الكثافة %1$s · السمك %2$s</string>
+    <string name="tables_pending">المعادلة تُضاف بعد ما توضح طريقة الربط.</string>
+    <string name="tables_calc_title">حساب الإنتاج</string>
+    <string name="tables_prod_qty">الكمية المطلوبة للإنتاج</string>
+    <string name="tables_need_item1">الكمية المطلوبة من الصنف الأول</string>
+    <string name="tables_need_item2">الكمية المطلوبة من الصنف الثاني</string>
+    <string name="tables_saved">تمت إضافة الصنف</string>
+    <string name="tables_name_required">أدخل اسم الصنف</string>
+    <string name="tables_slot1">الصنف الأول</string>
+    <string name="tables_slot2">الصنف الثاني</string>
 </resources>

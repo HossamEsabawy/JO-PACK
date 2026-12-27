@@ -103,6 +103,45 @@ public class Repository {
         return out;
     }
 
+    public long addProdItem(int slot, String name, double density, double thickness) {
+        SQLiteDatabase db = helper.getWritableDatabase();
+        ContentValues v = new ContentValues();
+        v.put("slot", slot);
+        v.put("name", name);
+        v.put("density", density);
+        v.put("thickness", thickness);
+        v.put("created_at", System.currentTimeMillis());
+        long id = db.insert("prod_items", null, v);
+        if (id > 0) {
+            log("prod", "إضافة صنف إنتاج: " + name,
+                    (slot == 1 ? "الصنف الأول" : "الصنف الثاني") + " · كثافة " + trimNumber(density)
+                            + " · سمك " + trimNumber(thickness));
+        }
+        return id;
+    }
+
+    public List<ProdItem> prodItems(int slot) {
+        List<ProdItem> out = new ArrayList<>();
+        SQLiteDatabase db = helper.getReadableDatabase();
+        Cursor c = db.rawQuery("SELECT * FROM prod_items WHERE slot = ? ORDER BY id ASC",
+                new String[]{String.valueOf(slot)});
+        try {
+            while (c.moveToNext()) {
+                ProdItem p = new ProdItem();
+                p.id = c.getLong(c.getColumnIndexOrThrow("id"));
+                p.slot = c.getInt(c.getColumnIndexOrThrow("slot"));
+                p.name = c.getString(c.getColumnIndexOrThrow("name"));
+                p.density = c.getDouble(c.getColumnIndexOrThrow("density"));
+                p.thickness = c.getDouble(c.getColumnIndexOrThrow("thickness"));
+                p.createdAt = c.getLong(c.getColumnIndexOrThrow("created_at"));
+                out.add(p);
+            }
+        } finally {
+            c.close();
+        }
+        return out;
+    }
+
     public void log(String kind, String title, String detail) {
         SQLiteDatabase db = helper.getWritableDatabase();
         ContentValues v = new ContentValues();

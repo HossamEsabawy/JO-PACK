@@ -7,7 +7,7 @@ import android.database.sqlite.SQLiteOpenHelper;
 public class Db extends SQLiteOpenHelper {
 
     private static final String NAME = "jopack.db";
-    private static final int VERSION = 1;
+    private static final int VERSION = 2;
 
     public Db(Context context) {
         super(context, NAME, null, VERSION);
@@ -33,10 +33,23 @@ public class Db extends SQLiteOpenHelper {
                 "title TEXT," +
                 "detail TEXT)");
         db.execSQL("CREATE INDEX idx_ops_ts ON ops(ts DESC)");
+        createProdItems(db);
     }
 
     @Override
     public void onUpgrade(SQLiteDatabase db, int oldVersion, int newVersion) {
-        // No migrations yet.
+        if (oldVersion < 2) {
+            createProdItems(db);
+        }
+    }
+
+    private void createProdItems(SQLiteDatabase db) {
+        db.execSQL("CREATE TABLE IF NOT EXISTS prod_items (" +
+                "id INTEGER PRIMARY KEY AUTOINCREMENT," +
+                "slot INTEGER NOT NULL," +
+                "name TEXT NOT NULL," +
+                "density REAL NOT NULL DEFAULT 0," +
+                "thickness REAL NOT NULL DEFAULT 0," +
+                "created_at INTEGER NOT NULL)");
     }
 }

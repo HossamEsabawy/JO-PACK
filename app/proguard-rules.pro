@@ -3,3 +3,4 @@
 -keep class com.google.zxing.** { *; }
 -keepclassmembers class com.jopack.app.data.** { *; }
 -renamesourcefileattribute SourceFile
+-keep class com.jopack.app.calc.** { *; }
