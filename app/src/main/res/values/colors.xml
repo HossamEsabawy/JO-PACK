@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <color name="white">#FFFFFFFF</color>
+    <color name="ink">#FF1E2A33</color>
+    <color name="ink_soft">#FF6B7A86</color>
+    <color name="ink_faint">#FF98A5AE</color>
+    <color name="primary">#FF46596B</color>
+    <color name="primary_dark">#FF394A59</color>
+    <color name="primary_tint">#FFEDF1F4</color>
+    <color name="field_bg">#FFF6F8F9</color>
+    <color name="line">#FFE3E8EC</color>
+    <color name="line_soft">#FFEFF3F5</color>
+    <color name="warn">#FF9C6B4A</color>
+    <color name="warn_tint">#FFF8F2EC</color>
+</resources>

@@ -1,0 +1,52 @@
+plugins { id 'com.android.application' }
+
+android {
+    namespace 'com.jopack.app'
+    compileSdk 33
+
+    defaultConfig {
+        applicationId "com.jopack.app"
+        minSdk 26
+        targetSdk 33
+        versionCode 1
+        versionName "1.0.0"
+        resConfigs "ar", "en"
+    }
+
+    signingConfigs {
+        release {
+            def ks = project.findProperty('jopackStore') ?: System.getenv('JOPACK_KEYSTORE')
+            if (ks != null) {
+                storeFile file(ks)
+                storePassword project.findProperty('jopackStorePass') ?: System.getenv('JOPACK_STOREPASS')
+                keyAlias project.findProperty('jopackKeyAlias') ?: System.getenv('JOPACK_KEYALIAS')
+                keyPassword project.findProperty('jopackKeyPass') ?: System.getenv('JOPACK_KEYPASS')
+            }
+        }
+    }
+
+    buildTypes {
+        debug {
+            minifyEnabled false
+        }
+        release {
+            minifyEnabled true
+            shrinkResources true
+            proguardFiles getDefaultProguardFile('proguard-android-optimize.txt'), 'proguard-rules.pro'
+            signingConfig signingConfigs.release
+        }
+    }
+
+    compileOptions {
+        sourceCompatibility JavaVersion.VERSION_1_8
+        targetCompatibility JavaVersion.VERSION_1_8
+    }
+
+    packagingOptions {
+        resources.excludes += ['META-INF/*.kotlin_module', 'META-INF/DEPENDENCIES', 'META-INF/LICENSE*', 'META-INF/NOTICE*']
+    }
+}
+
+dependencies {
+    implementation 'com.journeyapps:zxing-android-embedded:4.3.0'
+}

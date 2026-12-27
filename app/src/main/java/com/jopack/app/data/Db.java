@@ -1,0 +1,42 @@
+package com.jopack.app.data;
+
+import android.content.Context;
+import android.database.sqlite.SQLiteDatabase;
+import android.database.sqlite.SQLiteOpenHelper;
+
+public class Db extends SQLiteOpenHelper {
+
+    private static final String NAME = "jopack.db";
+    private static final int VERSION = 1;
+
+    public Db(Context context) {
+        super(context, NAME, null, VERSION);
+    }
+
+    @Override
+    public void onCreate(SQLiteDatabase db) {
+        db.execSQL("CREATE TABLE items (" +
+                "id INTEGER PRIMARY KEY AUTOINCREMENT," +
+                "barcode TEXT NOT NULL UNIQUE," +
+                "name TEXT NOT NULL," +
+                "type TEXT," +
+                "weight TEXT," +
+                "micron TEXT," +
+                "qty REAL NOT NULL DEFAULT 0," +
+                "min_qty REAL NOT NULL DEFAULT 0," +
+                "created_at INTEGER NOT NULL," +
+                "updated_at INTEGER NOT NULL)");
+        db.execSQL("CREATE TABLE ops (" +
+                "id INTEGER PRIMARY KEY AUTOINCREMENT," +
+                "ts INTEGER NOT NULL," +
+                "kind TEXT," +
+                "title TEXT," +
+                "detail TEXT)");
+        db.execSQL("CREATE INDEX idx_ops_ts ON ops(ts DESC)");
+    }
+
+    @Override
+    public void onUpgrade(SQLiteDatabase db, int oldVersion, int newVersion) {
+        // No migrations yet.
+    }
+}

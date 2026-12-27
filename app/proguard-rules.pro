@@ -1,0 +1,5 @@
+-dontwarn com.google.zxing.**
+-keep class com.journeyapps.barcodescanner.** { *; }
+-keep class com.google.zxing.** { *; }
+-keepclassmembers class com.jopack.app.data.** { *; }
+-renamesourcefileattribute SourceFile

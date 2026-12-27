@@ -1,0 +1,54 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">JO PACK</string>
+    <string name="tagline">Warehouse</string>
+
+    <string name="tab_home">الرئيسية</string>
+    <string name="tab_inventory">المخزون</string>
+    <string name="tab_tables">جداول الأعمال</string>
+
+    <string name="home_recent_title">آخر العمليات</string>
+    <string name="home_low_title">أصناف قاربت على النفاد</string>
+    <string name="home_recent_empty">لا توجد عمليات بعد. أضف أول صنف من صفحة المخزون.</string>
+    <string name="home_low_empty">لا توجد أصناف قاربت على النفاد.</string>
+    <string name="home_low_hint">الحد الأدنى %1$s</string>
+
+    <string name="inv_add_title">إضافة صنف جديد</string>
+    <string name="inv_barcode">الباركود</string>
+    <string name="inv_scan">مسح</string>
+    <string name="inv_name">الصنف</string>
+    <string name="inv_type">النوع</string>
+    <string name="inv_weight">الوزن</string>
+    <string name="inv_micron">ميكرون</string>
+    <string name="inv_qty">الكمية</string>
+    <string name="inv_min_qty">حد التنبيه</string>
+    <string name="inv_save">إضافة إلى المخزون</string>
+    <string name="inv_empty">المخزون فارغ حتى الآن.</string>
+    <string name="col_barcode">الباركود</string>
+    <string name="col_name">الصنف</string>
+    <string name="col_type">النوع</string>
+    <string name="col_weight">الوزن</string>
+    <string name="col_micron">ميكرون</string>
+
+    <string name="toast_barcode_required">أدخل الباركود أولًا</string>
+    <string name="toast_name_required">أدخل اسم الصنف</string>
+    <string name="toast_saved">تمت إضافة الصنف</string>
+    <string name="toast_duplicate">هذا الباركود مسجل بالفعل</string>
+    <string name="toast_scan_unavailable">تعذر فتح الكاميرا</string>
+    <string name="inv_open">إضافة +</string>
+    <string name="inv_close">إغلاق</string>
+    <string name="scan_prompt">امسح باركود الصنف</string>
+
+    <string name="tables_prod_title">حساب الإنتاج</string>
+    <string name="tables_item1">الصنف الأول</string>
+    <string name="tables_item2">الصنف الثاني</string>
+    <string name="tables_name">اسم الصنف</string>
+    <string name="tables_thickness">السمك</string>
+    <string name="tables_density">الكثافة</string>
+    <string name="tables_final_qty">الكمية المطلوبة للمنتج النهائي</string>
+    <string name="tables_output">إخراج</string>
+    <string name="tables_need1">الكمية المطلوبة من الصنف ١</string>
+    <string name="tables_need2">الكمية المطلوبة من الصنف ٢</string>
+    <string name="tables_calc">احسب</string>
+    <string name="tables_note">الحساب تقديري، ويُضبط بعد ربط الجداول.</string>
+</resources>
