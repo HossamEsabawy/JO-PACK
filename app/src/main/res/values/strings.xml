@@ -58,9 +58,10 @@
     <string name="tables_pick_title">اختر الصنف</string>
     <string name="tables_no_items">أضف صنفًا أولًا من الكارت اللي فوق</string>
     <string name="tables_meta">الكثافة %1$s · السمك %2$s</string>
-    <string name="tables_pending">المعادلة تُضاف بعد ما توضح طريقة الربط.</string>
+    <string name="tables_pending">الحساب نسبي: نصيب كل صنف = GSM بتاعه ÷ مجموع GSM، مضروب في الكمية المطلوبة للإنتاج.</string>
+    <string name="tables_need_both">اختر الصنفين من الدروب داون</string>
     <string name="tables_calc_title">حساب الإنتاج</string>
-    <string name="tables_prod_qty">الكمية المطلوبة للإنتاج</string>
+    <string name="tables_prod_qty">الكمية المطلوبة للإنتاج (كجم)</string>
     <string name="tables_need_item1">الكمية المطلوبة من الصنف الأول</string>
     <string name="tables_need_item2">الكمية المطلوبة من الصنف الثاني</string>
     <string name="tables_saved">تمت إضافة الصنف</string>

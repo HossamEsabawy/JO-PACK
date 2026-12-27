@@ -1,16 +1,21 @@
 package com.jopack.app.calc;
 
+import java.util.Locale;
+
 /**
  * Isolated production math. Every number the app shows in «حساب الإنتاج» comes from
- * here, so the linking rules Hossam explains are implemented in this one file without
- * touching any screen.
+ * here, so any change to the linking rules happens in this one file.
  *
- * Known so far (confirmed by Hossam, Dec 27 2026):
- *   GSM (grams per square metre) = density (g/cm3) x thickness (micron)
+ * Rule (from Hossam, Dec 27 2026):
+ *   GSM of an item      = density x thickness
+ *   total GSM           = GSM1 + GSM2
+ *   share of an item    = its GSM / total GSM
+ *   quantity of an item = share x الكمية المطلوبة للإنتاج
  *
- * Still open: how GSM and «الكمية المطلوبة للإنتاج» turn into the quantity needed
- * from each item. Until that arrives, calculate() returns ok=false and the UI shows
- * placeholders.
+ * Example: GSM 20 and 30 -> total 50 -> 40% and 60% -> production 1000 -> 400 and 600.
+ *
+ * «الكمية المطلوبة للإنتاج» is in kilograms (confirmed by Hossam, Dec 27 2026), so
+ * each result is kilograms too.
  */
 public final class ProductionCalculator {
 
@@ -25,10 +30,12 @@ public final class ProductionCalculator {
     public static class Result {
         public boolean ok;
         public String error = "";
-        public double gsm1;           // وزن المتر المربع للصنف الأول
-        public double gsm2;           // وزن المتر المربع للصنف الثاني
-        public double need1;          // الكمية المطلوبة من الصنف الأول
-        public double need2;          // الكمية المطلوبة من الصنف الثاني
+        public double gsm1;
+        public double gsm2;
+        public double share1;         // 0..1
+        public double share2;         // 0..1
+        public double need1;
+        public double need2;
     }
 
     private ProductionCalculator() {
@@ -46,7 +53,32 @@ public final class ProductionCalculator {
         Result r = new Result();
         r.gsm1 = gsm(in.density1, in.thickness1);
         r.gsm2 = gsm(in.density2, in.thickness2);
-        r.error = "المعادلة لم تُحدد بعد";
+
+        double total = r.gsm1 + r.gsm2;
+        if (total <= 0) {
+            r.error = "أدخل الكثافة والسمك للصنفين";
+            return r;
+        }
+        if (in.productionQty <= 0) {
+            r.error = "أدخل الكمية المطلوبة للإنتاج";
+            return r;
+        }
+
+        r.share1 = r.gsm1 / total;
+        r.share2 = r.gsm2 / total;
+        r.need1 = r.share1 * in.productionQty;
+        r.need2 = r.share2 * in.productionQty;
+        r.ok = true;
         return r;
+    }
+
+    /** Two decimals, as kilograms. 400 -> "400.00 كجم", 433.333 -> "433.33 كجم" */
+    public static String formatKg(double value) {
+        return String.format(Locale.US, "%.2f كجم", value);
+    }
+
+    /** 0.4 -> "40%" */
+    public static String formatShare(double share) {
+        return String.format(Locale.US, "%d%%", Math.round(share * 100d));
     }
 }

@@ -3,6 +3,8 @@ package com.jopack.app.ui;
 import android.app.AlertDialog;
 import android.content.Context;
 import android.content.DialogInterface;
+import android.text.Editable;
+import android.text.TextWatcher;
 import android.view.LayoutInflater;
 import android.view.View;
 import android.widget.EditText;
@@ -12,6 +14,7 @@ import android.widget.Toast;
 
 import com.jopack.app.R;
 import com.jopack.app.data.ProdItem;
+import com.jopack.app.calc.ProductionCalculator;
 import com.jopack.app.data.Repository;
 
 import java.util.List;
@@ -34,6 +37,10 @@ public class TablesPage extends FrameLayout {
     private final TextView dd1Meta;
     private final TextView dd2Value;
     private final TextView dd2Meta;
+    private final EditText qtyField;
+    private final TextView need1View;
+    private final TextView need2View;
+    private final TextView hintView;
 
     private int targetSlot = SLOT_1;
     private ProdItem selected1;
@@ -52,6 +59,10 @@ public class TablesPage extends FrameLayout {
         dd1Meta = findViewById(R.id.dd1_meta);
         dd2Value = findViewById(R.id.dd2_value);
         dd2Meta = findViewById(R.id.dd2_meta);
+        qtyField = findViewById(R.id.q_qty);
+        need1View = findViewById(R.id.r_need1);
+        need2View = findViewById(R.id.r_need2);
+        hintView = findViewById(R.id.calc_hint);
 
         findViewById(R.id.a_add).setOnClickListener(new OnClickListener() {
             @Override
@@ -81,6 +92,20 @@ public class TablesPage extends FrameLayout {
             @Override
             public void onClick(View v) {
                 openPicker(SLOT_2);
+            }
+        });
+        qtyField.addTextChangedListener(new TextWatcher() {
+            @Override
+            public void beforeTextChanged(CharSequence s, int start, int count, int after) {
+            }
+
+            @Override
+            public void onTextChanged(CharSequence s, int start, int before, int count) {
+            }
+
+            @Override
+            public void afterTextChanged(Editable s) {
+                recalc();
             }
         });
     }
@@ -162,6 +187,45 @@ public class TablesPage extends FrameLayout {
             dd2Meta.setText(meta);
             dd2Meta.setVisibility(VISIBLE);
         }
+        recalc();
+    }
+
+    /** Live result: share of each item x the production quantity. */
+    private void recalc() {
+        double qty = parse(qtyField);
+        if (qty <= 0) {
+            need1View.setText("—");
+            need2View.setText("—");
+            hintView.setVisibility(GONE);
+            return;
+        }
+        if (selected1 == null || selected2 == null) {
+            need1View.setText("—");
+            need2View.setText("—");
+            hintView.setText(R.string.tables_need_both);
+            hintView.setVisibility(VISIBLE);
+            return;
+        }
+
+        ProductionCalculator.Input in = new ProductionCalculator.Input();
+        in.density1 = selected1.density;
+        in.thickness1 = selected1.thickness;
+        in.density2 = selected2.density;
+        in.thickness2 = selected2.thickness;
+        in.productionQty = qty;
+
+        ProductionCalculator.Result r = ProductionCalculator.calculate(in);
+        if (!r.ok) {
+            need1View.setText("—");
+            need2View.setText("—");
+            hintView.setText(r.error);
+            hintView.setVisibility(VISIBLE);
+            return;
+        }
+
+        hintView.setVisibility(GONE);
+        need1View.setText(ProductionCalculator.formatKg(r.need1) + " · " + ProductionCalculator.formatShare(r.share1));
+        need2View.setText(ProductionCalculator.formatKg(r.need2) + " · " + ProductionCalculator.formatShare(r.share2));
     }
 
     private double parse(EditText field) {
