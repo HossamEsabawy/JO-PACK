@@ -90,7 +90,7 @@ public class MainActivity extends BaseActivity {
     @Override
     public void onRequestPermissionsResult(int requestCode, String[] permissions, int[] grantResults) {
         super.onRequestPermissionsResult(requestCode, permissions, grantResults);
-        if (requestCode == InventoryPage.REQUEST_CAMERA && grantResults.length > 0
+        if (requestCode == com.jopack.app.ui.StockPage.REQUEST_CAMERA && grantResults.length > 0
                 && grantResults[0] == android.content.pm.PackageManager.PERMISSION_GRANTED) {
             inventoryPage.launchScan();
         }

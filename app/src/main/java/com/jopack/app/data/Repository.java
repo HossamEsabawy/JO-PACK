@@ -53,6 +53,8 @@ public class Repository {
         long now = System.currentTimeMillis();
         ContentValues v = new ContentValues();
         v.put("barcode", item.barcode);
+        v.put("kind", item.kind);
+        v.put("size", item.size);
         v.put("name", item.name);
         v.put("type", item.type);
         v.put("weight", item.weight);
@@ -63,7 +65,8 @@ public class Repository {
         v.put("updated_at", now);
         long id = db.insert("items", null, v);
         if (id > 0) {
-            String detail = item.barcode;
+            String section = Item.KIND_PRODUCT.equals(item.kind) ? "المنتج النهائي" : "المواد الخام";
+            String detail = item.barcode + " · " + section;
             if (item.qty > 0) {
                 detail = detail + " · " + trimNumber(item.qty);
             }
@@ -72,10 +75,10 @@ public class Repository {
         return id;
     }
 
-    public List<Item> items() {
+    public List<Item> items(String kind) {
         List<Item> out = new ArrayList<>();
         SQLiteDatabase db = helper.getReadableDatabase();
-        Cursor c = db.rawQuery("SELECT * FROM items ORDER BY id DESC", null);
+        Cursor c = db.rawQuery("SELECT * FROM items WHERE kind = ? ORDER BY id DESC", new String[]{kind});
         try {
             while (c.moveToNext()) {
                 out.add(read(c));
@@ -84,6 +87,52 @@ public class Repository {
             c.close();
         }
         return out;
+    }
+
+    public Item findByBarcode(String barcode, String kind) {
+        SQLiteDatabase db = helper.getReadableDatabase();
+        Cursor c = db.rawQuery("SELECT * FROM items WHERE barcode = ? AND kind = ? LIMIT 1",
+                new String[]{barcode, kind});
+        try {
+            return c.moveToFirst() ? read(c) : null;
+        } finally {
+            c.close();
+        }
+    }
+
+    /**
+     * Takes an amount out of stock. Returns false when the item is missing or the
+     * amount is not positive.
+     */
+    public boolean withdraw(long itemId, double amount) {
+        if (amount <= 0) {
+            return false;
+        }
+        SQLiteDatabase db = helper.getWritableDatabase();
+        Item item = findById(itemId);
+        if (item == null) {
+            return false;
+        }
+        double left = item.qty - amount;
+        if (left < 0) {
+            left = 0;
+        }
+        ContentValues v = new ContentValues();
+        v.put("qty", left);
+        v.put("updated_at", System.currentTimeMillis());
+        db.update("items", v, "id = ?", new String[]{String.valueOf(itemId)});
+        log("withdraw", "سحب: " + item.name, trimNumber(amount) + " · المتبقي " + trimNumber(left));
+        return true;
+    }
+
+    public Item findById(long id) {
+        SQLiteDatabase db = helper.getReadableDatabase();
+        Cursor c = db.rawQuery("SELECT * FROM items WHERE id = ? LIMIT 1", new String[]{String.valueOf(id)});
+        try {
+            return c.moveToFirst() ? read(c) : null;
+        } finally {
+            c.close();
+        }
     }
 
     /** Items at or below their alert level (default level when none was set). */
@@ -176,6 +225,11 @@ public class Repository {
         Item it = new Item();
         it.id = c.getLong(c.getColumnIndexOrThrow("id"));
         it.barcode = c.getString(c.getColumnIndexOrThrow("barcode"));
+        it.kind = c.getString(c.getColumnIndexOrThrow("kind"));
+        if (it.kind == null) {
+            it.kind = Item.KIND_RAW;
+        }
+        it.size = c.getString(c.getColumnIndexOrThrow("size"));
         it.name = c.getString(c.getColumnIndexOrThrow("name"));
         it.type = c.getString(c.getColumnIndexOrThrow("type"));
         it.weight = c.getString(c.getColumnIndexOrThrow("weight"));

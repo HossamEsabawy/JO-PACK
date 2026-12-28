@@ -68,4 +68,24 @@
     <string name="tables_name_required">أدخل اسم الصنف</string>
     <string name="tables_slot1">الصنف الأول</string>
     <string name="tables_slot2">الصنف الثاني</string>
+    <string name="stock_tab_raw">المواد الخام</string>
+    <string name="stock_tab_product">المنتج النهائي</string>
+    <string name="stock_add">إضافة</string>
+    <string name="stock_withdraw">سحب</string>
+    <string name="inv_size">الحجم</string>
+    <string name="inv_search_code">بحث بالكود</string>
+    <string name="inv_search">بحث</string>
+    <string name="inv_withdraw_qty">الكمية المسحوبة</string>
+    <string name="inv_withdraw_confirm">تأكيد السحب</string>
+    <string name="inv_pick_item">اختر الصنف</string>
+    <string name="inv_pick_hint">اختر صنفًا</string>
+    <string name="inv_current_qty">الكمية الحالية %1$s</string>
+    <string name="inv_not_found">لا يوجد صنف بهذا الكود</string>
+    <string name="inv_withdraw_done">تم السحب</string>
+    <string name="inv_withdraw_qty_required">أدخل كمية صحيحة للسحب</string>
+    <string name="inv_pick_required">اختر الصنف أولًا</string>
+    <string name="inv_raw_empty">لا توجد مواد خام حتى الآن.</string>
+    <string name="inv_product_empty">لا يوجد منتج نهائي حتى الآن.</string>
+    <string name="col_size">الحجم</string>
+    <string name="col_qty">الكمية</string>
 </resources>

@@ -9,17 +9,21 @@ import android.widget.TextView;
 
 import com.jopack.app.R;
 import com.jopack.app.data.Item;
+import com.jopack.app.data.Repository;
 
 import java.util.ArrayList;
 import java.util.List;
 
+/** Table rows for one inventory section (raw materials or finished product). */
 public class InventoryAdapter extends BaseAdapter {
 
     private final List<Item> data = new ArrayList<>();
     private final LayoutInflater inflater;
+    private final boolean product;
 
-    public InventoryAdapter(Context context) {
+    public InventoryAdapter(Context context, String kind) {
         this.inflater = LayoutInflater.from(context);
+        this.product = Item.KIND_PRODUCT.equals(kind);
     }
 
     public void setData(List<Item> items) {
@@ -48,16 +52,28 @@ public class InventoryAdapter extends BaseAdapter {
     @Override
     public View getView(int position, View convertView, ViewGroup parent) {
         View v = convertView;
-        if (v == null) {
-            v = inflater.inflate(R.layout.row_item, parent, false);
+        int layout = product ? R.layout.row_product : R.layout.row_item;
+        if (v == null || v.getTag(R.id.c_name) == null || !sameLayout(v, layout)) {
+            v = inflater.inflate(layout, parent, false);
+            v.setTag(R.id.c_name, layout);
         }
         Item it = getItem(position);
         ((TextView) v.findViewById(R.id.c_barcode)).setText(it.barcode);
         ((TextView) v.findViewById(R.id.c_name)).setText(it.name);
-        ((TextView) v.findViewById(R.id.c_type)).setText(text(it.type));
-        ((TextView) v.findViewById(R.id.c_weight)).setText(text(it.weight));
-        ((TextView) v.findViewById(R.id.c_micron)).setText(text(it.micron));
+        if (product) {
+            ((TextView) v.findViewById(R.id.c_size)).setText(text(it.size));
+            ((TextView) v.findViewById(R.id.c_qty)).setText(Repository.trimNumber(it.qty));
+        } else {
+            ((TextView) v.findViewById(R.id.c_type)).setText(text(it.type));
+            ((TextView) v.findViewById(R.id.c_weight)).setText(text(it.weight));
+            ((TextView) v.findViewById(R.id.c_micron)).setText(text(it.micron));
+        }
         return v;
+    }
+
+    private boolean sameLayout(View v, int layout) {
+        Object tag = v.getTag(R.id.c_name);
+        return tag instanceof Integer && (Integer) tag == layout;
     }
 
     private String text(String s) {

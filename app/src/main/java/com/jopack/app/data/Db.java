@@ -7,7 +7,7 @@ import android.database.sqlite.SQLiteOpenHelper;
 public class Db extends SQLiteOpenHelper {
 
     private static final String NAME = "jopack.db";
-    private static final int VERSION = 2;
+    private static final int VERSION = 3;
 
     public Db(Context context) {
         super(context, NAME, null, VERSION);
@@ -18,6 +18,8 @@ public class Db extends SQLiteOpenHelper {
         db.execSQL("CREATE TABLE items (" +
                 "id INTEGER PRIMARY KEY AUTOINCREMENT," +
                 "barcode TEXT NOT NULL UNIQUE," +
+                "kind TEXT NOT NULL DEFAULT 'raw'," +
+                "size TEXT," +
                 "name TEXT NOT NULL," +
                 "type TEXT," +
                 "weight TEXT," +
@@ -40,6 +42,10 @@ public class Db extends SQLiteOpenHelper {
     public void onUpgrade(SQLiteDatabase db, int oldVersion, int newVersion) {
         if (oldVersion < 2) {
             createProdItems(db);
+        }
+        if (oldVersion < 3) {
+            db.execSQL("ALTER TABLE items ADD COLUMN kind TEXT NOT NULL DEFAULT 'raw'");
+            db.execSQL("ALTER TABLE items ADD COLUMN size TEXT");
         }
     }
 
