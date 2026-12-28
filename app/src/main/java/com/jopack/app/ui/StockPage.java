@@ -228,11 +228,12 @@ public class StockPage extends LinearLayout {
             header.addView(headerCell(R.string.col_size, 1f));
             header.addView(headerCell(R.string.col_qty, 1f));
         } else {
-            header.addView(headerCell(R.string.col_barcode, 1.5f));
-            header.addView(headerCell(R.string.col_name, 1.6f));
-            header.addView(headerCell(R.string.col_type, 1.1f));
-            header.addView(headerCell(R.string.col_weight, 0.9f));
-            header.addView(headerCell(R.string.col_micron, 0.9f));
+            header.addView(headerCell(R.string.col_barcode, 1.4f));
+            header.addView(headerCell(R.string.col_name, 1.5f));
+            header.addView(headerCell(R.string.col_type, 1.0f));
+            header.addView(headerCell(R.string.col_weight, 0.85f));
+            header.addView(headerCell(R.string.col_micron, 0.85f));
+            header.addView(headerCell(R.string.col_qty, 0.9f));
         }
     }
 

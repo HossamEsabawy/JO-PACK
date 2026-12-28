@@ -67,6 +67,7 @@ public class InventoryAdapter extends BaseAdapter {
             ((TextView) v.findViewById(R.id.c_type)).setText(text(it.type));
             ((TextView) v.findViewById(R.id.c_weight)).setText(text(it.weight));
             ((TextView) v.findViewById(R.id.c_micron)).setText(text(it.micron));
+            ((TextView) v.findViewById(R.id.c_qty)).setText(Repository.trimNumber(it.qty));
         }
         return v;
     }

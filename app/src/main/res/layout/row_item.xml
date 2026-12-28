@@ -13,7 +13,7 @@
         android:id="@+id/c_barcode"
         android:layout_width="0dp"
         android:layout_height="wrap_content"
-        android:layout_weight="1.6"
+        android:layout_weight="1.5"
         android:textColor="@color/ink"
         android:textSize="13sp" />
 
@@ -29,7 +29,7 @@
         android:id="@+id/c_type"
         android:layout_width="0dp"
         android:layout_height="wrap_content"
-        android:layout_weight="1.2"
+        android:layout_weight="1.0"
         android:textColor="@color/ink_soft"
         android:textSize="13sp" />
 
@@ -37,7 +37,7 @@
         android:id="@+id/c_weight"
         android:layout_width="0dp"
         android:layout_height="wrap_content"
-        android:layout_weight="1"
+        android:layout_weight="0.85"
         android:textColor="@color/ink_soft"
         android:textSize="13sp" />
 
@@ -45,7 +45,15 @@
         android:id="@+id/c_micron"
         android:layout_width="0dp"
         android:layout_height="wrap_content"
-        android:layout_weight="1"
+        android:layout_weight="0.85"
+        android:textColor="@color/ink_soft"
+        android:textSize="13sp" />
+
+    <TextView
+        android:id="@+id/c_qty"
+        android:layout_width="0dp"
+        android:layout_height="wrap_content"
+        android:layout_weight="0.9"
         android:textColor="@color/ink_soft"
         android:textSize="13sp" />
 </LinearLayout>
