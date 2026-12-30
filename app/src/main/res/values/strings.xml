@@ -88,4 +88,5 @@
     <string name="inv_product_empty">لا يوجد منتج نهائي حتى الآن.</string>
     <string name="col_size">الحجم</string>
     <string name="col_qty">الكمية</string>
+    <string name="inv_code_other">هذا الكود مستخدم أيضًا في %1$s</string>
 </resources>

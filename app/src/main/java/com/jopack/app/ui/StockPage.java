@@ -50,6 +50,7 @@ public class StockPage extends LinearLayout {
     private EditText fMicron;
     private EditText fQty;
     private EditText scanTarget;
+    private TextView codeHint;
 
     private TextView pickValue;
     private TextView pickMeta;
@@ -114,6 +115,13 @@ public class StockPage extends LinearLayout {
         });
         barcodeRow.addView(scan, wrap(8, 0));
         addForm.addView(barcodeRow, topMargin(8));
+
+        codeHint = new TextView(getContext());
+        codeHint.setTextSize(12f);
+        codeHint.setTextColor(getContext().getColor(R.color.warn));
+        codeHint.setVisibility(GONE);
+        addForm.addView(codeHint, topMargin(6));
+
         addForm.addView(fName, topMargin(8));
 
         if (product) {
@@ -255,6 +263,9 @@ public class StockPage extends LinearLayout {
         }
         String barcode = fBarcode.getText().toString().trim();
         String name = fName.getText().toString().trim();
+        if (codeHint != null) {
+            codeHint.setVisibility(GONE);
+        }
         if (barcode.isEmpty()) {
             Toast.makeText(getContext(), R.string.toast_barcode_required, Toast.LENGTH_SHORT).show();
             fBarcode.requestFocus();
@@ -296,6 +307,14 @@ public class StockPage extends LinearLayout {
             fWeight.setText("");
             fMicron.setText("");
         }
+        // The same code may exist in the other section; say so instead of refusing.
+        Item other = repo.findByBarcodeOtherSection(barcode, kind);
+        if (other != null && codeHint != null) {
+            codeHint.setText(getContext().getString(R.string.inv_code_other,
+                    getContext().getString(product ? R.string.stock_tab_raw : R.string.stock_tab_product)));
+            codeHint.setVisibility(VISIBLE);
+        }
+
         fBarcode.requestFocus();
         refresh();
     }

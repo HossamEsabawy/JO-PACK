@@ -34,9 +34,11 @@ public class Repository {
         helper = new Db(context);
     }
 
-    public boolean barcodeExists(String barcode) {
+    /** True when this barcode is already used inside that same section. */
+    public boolean barcodeExists(String barcode, String kind) {
         SQLiteDatabase db = helper.getReadableDatabase();
-        Cursor c = db.rawQuery("SELECT 1 FROM items WHERE barcode = ? LIMIT 1", new String[]{barcode});
+        Cursor c = db.rawQuery("SELECT 1 FROM items WHERE barcode = ? AND kind = ? LIMIT 1",
+                new String[]{barcode, kind});
         try {
             return c.moveToFirst();
         } finally {
@@ -46,7 +48,7 @@ public class Repository {
 
     /** Returns the new row id, or -1 when the barcode is already registered. */
     public long addItem(Item item) {
-        if (barcodeExists(item.barcode)) {
+        if (barcodeExists(item.barcode, item.kind)) {
             return -1;
         }
         SQLiteDatabase db = helper.getWritableDatabase();
@@ -87,6 +89,12 @@ public class Repository {
             c.close();
         }
         return out;
+    }
+
+    /** The same code in the other section, if it is there; used for a soft hint. */
+    public Item findByBarcodeOtherSection(String barcode, String kind) {
+        String other = Item.KIND_PRODUCT.equals(kind) ? Item.KIND_RAW : Item.KIND_PRODUCT;
+        return findByBarcode(barcode, other);
     }
 
     public Item findByBarcode(String barcode, String kind) {
